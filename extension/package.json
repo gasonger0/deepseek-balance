@@ -2,7 +2,7 @@
   "name": "deepseek-balance",
   "displayName": "DeepSeek Balance",
   "description": "Показывает баланс API DeepSeek в статус-баре VS Code",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "local",
   "license": "MIT",
   "engines": {
