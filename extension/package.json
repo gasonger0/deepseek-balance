@@ -1,0 +1,68 @@
+{
+  "name": "deepseek-balance",
+  "displayName": "DeepSeek Balance",
+  "description": "Показывает баланс API DeepSeek в статус-баре VS Code",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "deepseekBalance.refresh",
+        "title": "DeepSeek Balance: Refresh"
+      },
+      {
+        "command": "deepseekBalance.setApiKey",
+        "title": "DeepSeek Balance: Set API Key"
+      },
+      {
+        "command": "deepseekBalance.clearApiKey",
+        "title": "DeepSeek Balance: Clear API Key"
+      }
+    ],
+    "configuration": {
+      "title": "DeepSeek Balance",
+      "properties": {
+        "deepseekBalance.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "Как часто обновлять баланс (в минутах)."
+        },
+        "deepseekBalance.lowBalanceThreshold": {
+          "type": "number",
+          "default": 10,
+          "description": "Баланс ниже этого значения подсвечивается жёлтым и вызывает предупреждение."
+        },
+        "deepseekBalance.criticalBalanceThreshold": {
+          "type": "number",
+          "default": 1,
+          "description": "Баланс ниже этого значения подсвечивается красным."
+        },
+        "deepseekBalance.baseUrl": {
+          "type": "string",
+          "default": "https://api.deepseek.com",
+          "description": "Базовый URL API DeepSeek."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.4.0"
+  }
+}
