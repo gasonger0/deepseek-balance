@@ -38,12 +38,17 @@
         "deepseekBalance.lowBalanceThreshold": {
           "type": "number",
           "default": 10,
-          "description": "Баланс ниже этого значения подсвечивается жёлтым и вызывает предупреждение."
+          "description": "Порог в юанях: если сумма балансов (USD конвертируется в CNY по курсу) ниже этого значения — жёлтая подсветка и предупреждение."
         },
         "deepseekBalance.criticalBalanceThreshold": {
           "type": "number",
           "default": 1,
-          "description": "Баланс ниже этого значения подсвечивается красным."
+          "description": "Порог в юанях: сумма балансов ниже этого значения подсвечивается красным."
+        },
+        "deepseekBalance.usdCnyRate": {
+          "type": "number",
+          "default": 0,
+          "description": "Курс USD→CNY для приведения балансов к одной валюте. 0 — получать автоматически (open.er-api.com)."
         },
         "deepseekBalance.baseUrl": {
           "type": "string",
